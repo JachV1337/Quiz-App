@@ -1,7 +1,40 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "F:\\Web\\Quiz_App\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EDF80BB5-39E5-4177-AE44-A9E77CDD6525}|Quiz_App\\Quiz_App.csproj|f:\\web\\quiz_app\\quiz_app\\components\\elements\\questionelement.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EDF80BB5-39E5-4177-AE44-A9E77CDD6525}|Quiz_App\\Quiz_App.csproj|solutionrelative:quiz_app\\components\\elements\\questionelement.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EDF80BB5-39E5-4177-AE44-A9E77CDD6525}|Quiz_App\\Quiz_App.csproj|f:\\web\\quiz_app\\quiz_app\\services\\quizservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EDF80BB5-39E5-4177-AE44-A9E77CDD6525}|Quiz_App\\Quiz_App.csproj|solutionrelative:quiz_app\\services\\quizservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EDF80BB5-39E5-4177-AE44-A9E77CDD6525}|Quiz_App\\Quiz_App.csproj|f:\\web\\quiz_app\\quiz_app\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EDF80BB5-39E5-4177-AE44-A9E77CDD6525}|Quiz_App\\Quiz_App.csproj|solutionrelative:quiz_app\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3411695F-8C1C-46DB-B7E9-C1BFF546B63A}|Quiz_App_Core\\Quiz_App_Core.csproj|f:\\web\\quiz_app\\quiz_app_core\\dtos\\questiondto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3411695F-8C1C-46DB-B7E9-C1BFF546B63A}|Quiz_App_Core\\Quiz_App_Core.csproj|solutionrelative:quiz_app_core\\dtos\\questiondto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EDF80BB5-39E5-4177-AE44-A9E77CDD6525}|Quiz_App\\Quiz_App.csproj|f:\\web\\quiz_app\\quiz_app\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EDF80BB5-39E5-4177-AE44-A9E77CDD6525}|Quiz_App\\Quiz_App.csproj|solutionrelative:quiz_app\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3411695F-8C1C-46DB-B7E9-C1BFF546B63A}|Quiz_App_Core\\Quiz_App_Core.csproj|f:\\web\\quiz_app\\quiz_app_core\\models\\quizmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3411695F-8C1C-46DB-B7E9-C1BFF546B63A}|Quiz_App_Core\\Quiz_App_Core.csproj|solutionrelative:quiz_app_core\\models\\quizmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3411695F-8C1C-46DB-B7E9-C1BFF546B63A}|Quiz_App_Core\\Quiz_App_Core.csproj|f:\\web\\quiz_app\\quiz_app_core\\models\\questionmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3411695F-8C1C-46DB-B7E9-C1BFF546B63A}|Quiz_App_Core\\Quiz_App_Core.csproj|solutionrelative:quiz_app_core\\models\\questionmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EDF80BB5-39E5-4177-AE44-A9E77CDD6525}|Quiz_App\\Quiz_App.csproj|f:\\web\\quiz_app\\quiz_app\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EDF80BB5-39E5-4177-AE44-A9E77CDD6525}|Quiz_App\\Quiz_App.csproj|solutionrelative:quiz_app\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,7 +42,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,6 +63,118 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "F:\\Web\\Quiz_App\\Quiz_App\\Program.cs",
+              "RelativeDocumentMoniker": "Quiz_App\\Program.cs",
+              "ToolTip": "F:\\Web\\Quiz_App\\Quiz_App\\Program.cs",
+              "RelativeToolTip": "Quiz_App\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T20:30:41.232Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "QuestionDTO.cs",
+              "DocumentMoniker": "F:\\Web\\Quiz_App\\Quiz_App_Core\\DTOs\\QuestionDTO.cs",
+              "RelativeDocumentMoniker": "Quiz_App_Core\\DTOs\\QuestionDTO.cs",
+              "ToolTip": "F:\\Web\\Quiz_App\\Quiz_App_Core\\DTOs\\QuestionDTO.cs",
+              "RelativeToolTip": "Quiz_App_Core\\DTOs\\QuestionDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T20:09:36.076Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "QuizService.cs",
+              "DocumentMoniker": "F:\\Web\\Quiz_App\\Quiz_App\\Services\\QuizService.cs",
+              "RelativeDocumentMoniker": "Quiz_App\\Services\\QuizService.cs",
+              "ToolTip": "F:\\Web\\Quiz_App\\Quiz_App\\Services\\QuizService.cs",
+              "RelativeToolTip": "Quiz_App\\Services\\QuizService.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAIAwwCAAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T19:49:36.635Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Home.razor",
+              "DocumentMoniker": "F:\\Web\\Quiz_App\\Quiz_App\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "Quiz_App\\Components\\Pages\\Home.razor",
+              "ToolTip": "F:\\Web\\Quiz_App\\Quiz_App\\Components\\Pages\\Home.razor",
+              "RelativeToolTip": "Quiz_App\\Components\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-19T19:47:30.987Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "QuestionElement.razor",
+              "DocumentMoniker": "F:\\Web\\Quiz_App\\Quiz_App\\Components\\Elements\\QuestionElement.razor",
+              "RelativeDocumentMoniker": "Quiz_App\\Components\\Elements\\QuestionElement.razor",
+              "ToolTip": "F:\\Web\\Quiz_App\\Quiz_App\\Components\\Elements\\QuestionElement.razor",
+              "RelativeToolTip": "Quiz_App\\Components\\Elements\\QuestionElement.razor",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAACUAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-19T19:45:25.216Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "QuizModel.cs",
+              "DocumentMoniker": "F:\\Web\\Quiz_App\\Quiz_App_Core\\Models\\QuizModel.cs",
+              "RelativeDocumentMoniker": "Quiz_App_Core\\Models\\QuizModel.cs",
+              "ToolTip": "F:\\Web\\Quiz_App\\Quiz_App_Core\\Models\\QuizModel.cs",
+              "RelativeToolTip": "Quiz_App_Core\\Models\\QuizModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T19:44:57.419Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "QuestionModel.cs",
+              "DocumentMoniker": "F:\\Web\\Quiz_App\\Quiz_App_Core\\Models\\QuestionModel.cs",
+              "RelativeDocumentMoniker": "Quiz_App_Core\\Models\\QuestionModel.cs",
+              "ToolTip": "F:\\Web\\Quiz_App\\Quiz_App_Core\\Models\\QuestionModel.cs",
+              "RelativeToolTip": "Quiz_App_Core\\Models\\QuestionModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T19:41:43.641Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "F:\\Web\\Quiz_App\\Quiz_App\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "Quiz_App\\Components\\Layout\\MainLayout.razor",
+              "ToolTip": "F:\\Web\\Quiz_App\\Quiz_App\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "Quiz_App\\Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-19T19:30:20.13Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

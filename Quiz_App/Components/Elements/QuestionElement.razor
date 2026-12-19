@@ -1,0 +1,42 @@
+﻿@using Quiz_App.Services
+@using Quiz_App_Core.DTOs
+@rendermode InteractiveServer
+
+@if(question is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <h3>@question.Question</h3>
+    <div>
+        @foreach(var answer in question.Answers)
+        {
+            <button @onclick="async () => await Answer(answer)">@answer</button>
+        }
+    </div>
+}
+@code {
+    private readonly QuizService _quizService;
+    private readonly NavigationManager _navigationManager;
+    QuestionDTO? question = new(); 
+    public QuestionElement(QuizService quizService,NavigationManager navigationManager)
+    {
+        _quizService = quizService;
+        _navigationManager = navigationManager;
+    }
+    protected async override Task OnInitializedAsync()
+    {
+        question = await _quizService.GenerateQuestion();
+    }
+    public async Task Answer(string answer)
+    {
+        await _quizService.CheckIfAnswersIsCorrect(answer);
+        question = await _quizService.GenerateQuestion();
+        if(question is null)
+        {
+            _navigationManager.NavigateTo("/counter");
+        }
+    }
+
+}

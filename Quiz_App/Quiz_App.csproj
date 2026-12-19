@@ -7,4 +7,8 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Quiz_App_Core\Quiz_App_Core.csproj" />
+  </ItemGroup>
+
 </Project>

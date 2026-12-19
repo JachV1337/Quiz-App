@@ -1,10 +1,12 @@
 using Quiz_App.Components;
+using Quiz_App.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddScoped<QuizService>();
 
 var app = builder.Build();
 
