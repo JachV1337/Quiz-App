@@ -7,6 +7,8 @@ namespace Quiz_App_Core.DTOs
     public class QuestionDTO
     {
         public string Question { get; set; } = "";
-        public string[] Answers = new string[4];
+        public string[] Answers { get; set; } = new string[4];
+        public int TimeForQuestionInSeconds { get; set; }
+        public int currentQuestion { get; set; }
     }
 }

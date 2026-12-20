@@ -6,6 +6,8 @@ namespace Quiz_App_Core.Models
 {
     public class QuizModel
     {
+        public int Id { get; set; }
+        public string NameOfQuiz { get; set; } = "";
         public List<QuestionModel> Questions { get; set; } = new();
     }
 }

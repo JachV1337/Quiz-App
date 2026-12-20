@@ -16,20 +16,24 @@ namespace Quiz_App.Services
                 {
                     Question = "Capital of France",
                     CorrectAnswer = "Paris",
+                    TimeForQuestionInSeconds = 30,
                     Answers = {"Prague","Berlin","Warsaw","London"}
                 },
                 new QuestionModel()
                 {
                     Question = "Capital of Poland",
                     CorrectAnswer = "Warsaw",
+                    TimeForQuestionInSeconds = 30,
                     Answers = {"Prague","Berlin","Paris","London"}
                 }
             }
         };
-        int correctAnswers = 0;
         int currentQuestion = 0;
 
-
+        public async Task<int> GiveInformationAboutHowManyQuestions()
+        {
+            return quiz.Questions.Count;
+        }
         public async Task<QuestionDTO?> GenerateQuestion()
         {
             if (currentQuestion > quiz.Questions.Count - 1)
@@ -67,17 +71,20 @@ namespace Quiz_App.Services
             QuestionDTO questionDTO = new()
             {
                 Question = questionModel.Question,
+                TimeForQuestionInSeconds = questionModel.TimeForQuestionInSeconds,
                 Answers = answerToGive
             };
             return questionDTO;
         }
-        public async Task CheckIfAnswersIsCorrect(string answer)
+        public async Task<bool> CheckIfAnswersIsCorrect(string userAnswer)
         {
-            if (quiz.Questions[currentQuestion].CorrectAnswer == answer)
-            {
-                correctAnswers++;
-            }
+            string correctAnswer = quiz.Questions[currentQuestion].CorrectAnswer;
             currentQuestion++;
+            if (correctAnswer == userAnswer)
+            {
+                return true;
+            }
+            return false;
         }
     }
 }

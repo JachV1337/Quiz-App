@@ -8,6 +8,7 @@ namespace Quiz_App_Core.Models
     {
         public string Question { get; set; } = "";
         public string CorrectAnswer { get; set; } = "";
+        public int TimeForQuestionInSeconds { get; set; }
         public List<string> Answers { get; set; } = new();
     }
 }

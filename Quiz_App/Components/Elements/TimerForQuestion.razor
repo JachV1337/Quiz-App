@@ -1,0 +1,55 @@
+﻿@implements IDisposable
+
+<div>@RemainingSeconds</div>
+
+@code {
+    [Parameter]
+    public int Seconds { get; set; }
+
+    [Parameter]
+    public EventCallback OnTimerFinished { get; set; }
+
+    private int RemainingSeconds;
+    private System.Timers.Timer? timer;
+
+    protected override void OnParametersSet()
+    {
+        RemainingSeconds = Math.Max(0, Seconds);
+
+        timer?.Stop();
+        timer?.Dispose();
+        timer = null;
+
+        if (RemainingSeconds <= 0)
+            return;
+
+        timer = new System.Timers.Timer(1000);
+
+        timer.Elapsed += async (_, _) =>
+        {
+            await InvokeAsync(async () =>
+            {
+                if (RemainingSeconds > 0)
+                    RemainingSeconds--;
+
+                StateHasChanged();
+
+                if (RemainingSeconds <= 0)
+                {
+                    timer?.Stop();
+
+                    await OnTimerFinished.InvokeAsync();
+                }
+            });
+        };
+
+        timer.AutoReset = true;
+        timer.Start();
+    }
+
+    public void Dispose()
+    {
+        timer?.Stop();
+        timer?.Dispose();
+    }
+}

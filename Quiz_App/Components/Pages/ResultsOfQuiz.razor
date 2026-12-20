@@ -1,0 +1,7 @@
+﻿@page "/results{correctAnswers:int}"
+<h3>Results</h3>
+<p>Correct answers: @correctAnswers</p>
+@code {
+    [Parameter]
+    public int correctAnswers { get; set; }
+}
