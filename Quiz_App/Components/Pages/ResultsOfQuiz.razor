@@ -1,7 +1,73 @@
-﻿@page "/results{correctAnswers:int}"
+﻿@using Quiz_App_Core.DTOs
 <h3>Results</h3>
 <p>Correct answers: @correctAnswers</p>
+<h3>Questions</h3>
+@if(questions is not null)
+    {
+    <Accordion>
+        @foreach(var question in questions)
+        {
+            if(question.WasCorrect)
+            {
+                <AccordionItem>
+                    <TitleTemplate>
+                        <span class="green-title">@question.Question</span>
+                    </TitleTemplate>
+                    <Content>
+                        <div style="display:block">
+                        @foreach(var answer in question.Answers)
+                            {
+                                if(answer == question.CorrectAnswer)
+                                {
+                                    <label style="padding:2%" class="text-bg-success"><b>@answer</b></label>
+                                }
+                                else
+                                {
+                                    <label style="padding:2%" class="text-bg-danger">@answer</label>
+                                }
+                            }
+                        </div>
+                    </Content>
+                </AccordionItem>
+            }
+            else
+            {
+                <AccordionItem>
+                    <TitleTemplate>
+                        <span class="red-title">@question.Question</span>
+                    </TitleTemplate>
+                    <Content>
+                        <div style="display:block">
+                            @foreach (var answer in question.Answers)
+                            {
+                                if (answer == question.CorrectAnswer)
+                                {
+                                    <label style="padding:2%" class="text-bg-success">@answer</label>
+                                }
+                                else if(answer == question.ChosenAnswer)
+                                {
+                                    <label style="padding:2%" class="text-bg-danger"><b>@answer</b></label>
+                                }
+                                else
+                                {
+                                    <label style="padding:2%" class="text-bg-danger">@answer</label>
+                                }
+                            }
+                        </div>
+                    </Content>
+                </AccordionItem>
+            }
+        }
+    </Accordion>
+            
+    }
+else
+{
+    <p>No results to display</p>
+}
 @code {
     [Parameter]
     public int correctAnswers { get; set; }
+    [Parameter]
+    public List<SeeAnswerQuestion> questions { get; set; } = new();
 }

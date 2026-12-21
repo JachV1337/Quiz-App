@@ -28,7 +28,12 @@ namespace Quiz_App.Services
                 }
             }
         };
+        List<SeeAnswerQuestion> anwseredQuestions = new();
         int currentQuestion = 0;
+        public async Task<List<SeeAnswerQuestion>> SendAnsweredQuestions()
+        {
+            return anwseredQuestions;
+        }
 
         public async Task<int> GiveInformationAboutHowManyQuestions()
         {
@@ -76,9 +81,19 @@ namespace Quiz_App.Services
             };
             return questionDTO;
         }
-        public async Task<bool> CheckIfAnswersIsCorrect(string userAnswer)
+        public async Task<bool> CheckIfAnswersIsCorrect(string userAnswer, string[] answersForQuestion)
         {
             string correctAnswer = quiz.Questions[currentQuestion].CorrectAnswer;
+            var question = quiz.Questions[currentQuestion];
+            SeeAnswerQuestion answer = new()
+            {
+                Question = question.Question,
+                CorrectAnswer = question.CorrectAnswer,
+                Answers = answersForQuestion,
+                ChosenAnswer = userAnswer,
+                WasCorrect = correctAnswer == userAnswer
+            };
+            anwseredQuestions.Add(answer);
             currentQuestion++;
             if (correctAnswer == userAnswer)
             {

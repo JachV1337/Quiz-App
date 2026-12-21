@@ -1,6 +1,24 @@
 ﻿@page "/"
+@rendermode InteractiveServer
 @using Quiz_App.Components.Elements
+@using Quiz_App.Records
 
 <PageTitle>Home</PageTitle>
-
-<QuestionElement></QuestionElement>
+@if(duringQuiz)
+{
+    <QuestionElement GoToResults="ShowTheResults"></QuestionElement>
+}
+else
+{
+    <ResultsOfQuiz correctAnswers="resultsToSend.correctAnswers" questions="resultsToSend.answers"></ResultsOfQuiz>
+}
+@code
+{
+    public ResultsToPassBack resultsToSend = null!;
+    bool duringQuiz = true;
+    public void ShowTheResults(ResultsToPassBack results)
+    {
+        duringQuiz = false;
+        resultsToSend = results;
+    }
+}
