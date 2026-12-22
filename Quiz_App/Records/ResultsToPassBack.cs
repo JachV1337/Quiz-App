@@ -2,5 +2,5 @@
 
 namespace Quiz_App.Records
 {
-    public record ResultsToPassBack(int correctAnswers, List<SeeAnswerQuestion> answers);
+    public record ResultsToPassBack(int correctAnswers,int numberOfQuestions, List<SeeAnswerQuestion> answers);
 }

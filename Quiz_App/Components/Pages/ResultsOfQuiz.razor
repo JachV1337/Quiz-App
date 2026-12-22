@@ -1,11 +1,13 @@
 ﻿@using Quiz_App_Core.DTOs
+<div>
 <h3>Results</h3>
-<p>Correct answers: @correctAnswers</p>
+<p>Correct answers: @CorrectAnswers / @NumberOfQuestions</p>
+<p>Percent of correct answers: @percentOfCorrectAnswers</p>
 <h3>Questions</h3>
-@if(questions is not null)
+@if(Questions is not null)
     {
     <Accordion>
-        @foreach(var question in questions)
+        @foreach(var question in Questions)
         {
             if(question.WasCorrect)
             {
@@ -65,9 +67,17 @@ else
 {
     <p>No results to display</p>
 }
+</div>
 @code {
     [Parameter]
-    public int correctAnswers { get; set; }
+    public int CorrectAnswers { get; set; }
     [Parameter]
-    public List<SeeAnswerQuestion> questions { get; set; } = new();
+    public int NumberOfQuestions { get; set; }
+    [Parameter]
+    public List<SeeAnswerQuestion> Questions { get; set; } = new();
+    private int percentOfCorrectAnswers;
+    protected async override Task OnInitializedAsync()
+    {
+        percentOfCorrectAnswers = CorrectAnswers / NumberOfQuestions * 100;
+    }
 }

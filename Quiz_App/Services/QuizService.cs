@@ -34,6 +34,10 @@ namespace Quiz_App.Services
         {
             return anwseredQuestions;
         }
+        public async Task<int> NumberOfQuestions()
+        {
+            return quiz.Questions.Count;
+        }
 
         public async Task<int> GiveInformationAboutHowManyQuestions()
         {

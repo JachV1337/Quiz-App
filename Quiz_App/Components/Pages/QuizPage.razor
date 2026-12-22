@@ -1,4 +1,6 @@
 ﻿@page "/quiz"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
 @using Quiz_App.Components.Elements
 @using Quiz_App.Records
 @using Quiz_App_Core.Models
@@ -10,14 +12,34 @@
 }
 else
 {
-    <ResultsOfQuiz correctAnswers="resultsToSend.correctAnswers" questions="resultsToSend.answers"></ResultsOfQuiz>
+    <ResultsOfQuiz CorrectAnswers="resultsToSend.correctAnswers" NumberOfQuestions="resultsToSend.numberOfQuestions" Questions="resultsToSend.answers"></ResultsOfQuiz>
 }
 @code
 {
+    private readonly NavigationManager _navigationManager;
+    private readonly ProtectedSessionStorage _session;
+    public QuizPage(NavigationManager navigationManager, ProtectedSessionStorage session)
+    {
+        _navigationManager = navigationManager;
+        _session = session;
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        var result = await _session.GetAsync<bool>("navigated-from-nav");
+        if (!result.Success || !result.Value)
+        {
+            // This was a refresh (or first load) — redirect to home
+            _navigationManager.NavigateTo("/", forceLoad: false);
+            return; // Stop processing
+        }
+
+        // In-app navigation: clear the flag so a future refresh will redirect
+        await _session.SetAsync("navigated-from-nav", false);
+    }
     [Parameter]
     public QuizModel quiz { get; set; } = new(); 
     public ResultsToPassBack resultsToSend = null!;
-    bool duringQuiz = false;
+    bool duringQuiz = true;
     public void ShowTheResults(ResultsToPassBack results)
     {
         duringQuiz = false;

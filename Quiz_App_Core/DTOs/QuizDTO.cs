@@ -8,6 +8,7 @@ namespace Quiz_App_Core.DTOs
     {
         public int Id { get; set; }
         public string NameOfQuiz { get; set; } = "";
+        public string Author { get; set; } = "";
         public string DescriptionOfQuiz { get; set; } = "";
     }
 }
