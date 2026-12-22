@@ -1,24 +1,34 @@
 ﻿@page "/"
 @rendermode InteractiveServer
 @using Quiz_App.Components.Elements
-@using Quiz_App.Records
+@using Quiz_App_Core.DTOs
 
-<PageTitle>Home</PageTitle>
-@if(duringQuiz)
+<PageTitle>Choose a Quiz</PageTitle>
+@if(quizDTOs is null)
 {
-    <QuestionElement GoToResults="ShowTheResults"></QuestionElement>
+    <p>Loading...</p>
 }
 else
 {
-    <ResultsOfQuiz correctAnswers="resultsToSend.correctAnswers" questions="resultsToSend.answers"></ResultsOfQuiz>
-}
-@code
-{
-    public ResultsToPassBack resultsToSend = null!;
-    bool duringQuiz = true;
-    public void ShowTheResults(ResultsToPassBack results)
+    foreach (var quiz in quizDTOs)
     {
-        duringQuiz = false;
-        resultsToSend = results;
+        <QuizBlock QuizToShow="quiz"></QuizBlock>
     }
+}
+@code{
+    private List<QuizDTO> quizDTOs = new()
+    {
+        new QuizDTO()
+        {
+            Id = 0,
+            NameOfQuiz = "Christmas quiz",
+            DescriptionOfQuiz = "Quiz about the traditions with Christmas"
+        },
+        new QuizDTO()
+        {
+            Id = 1,
+            NameOfQuiz = "Geography quiz",
+            DescriptionOfQuiz = "Quiz about geography"
+        }
+    };
 }

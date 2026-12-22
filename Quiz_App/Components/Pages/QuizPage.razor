@@ -1,0 +1,26 @@
+﻿@page "/quiz"
+@using Quiz_App.Components.Elements
+@using Quiz_App.Records
+@using Quiz_App_Core.Models
+<h3>QuizPage</h3>
+
+@if(duringQuiz)
+{
+    <QuestionElement GoToResults="ShowTheResults"></QuestionElement>
+}
+else
+{
+    <ResultsOfQuiz correctAnswers="resultsToSend.correctAnswers" questions="resultsToSend.answers"></ResultsOfQuiz>
+}
+@code
+{
+    [Parameter]
+    public QuizModel quiz { get; set; } = new(); 
+    public ResultsToPassBack resultsToSend = null!;
+    bool duringQuiz = false;
+    public void ShowTheResults(ResultsToPassBack results)
+    {
+        duringQuiz = false;
+        resultsToSend = results;
+    }
+}
