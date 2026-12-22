@@ -2,7 +2,6 @@
 <div>
 <h3>Results</h3>
 <p>Correct answers: @CorrectAnswers / @NumberOfQuestions</p>
-<p>Percent of correct answers: @percentOfCorrectAnswers</p>
 <h3>Questions</h3>
 @if(Questions is not null)
     {
@@ -75,9 +74,4 @@ else
     public int NumberOfQuestions { get; set; }
     [Parameter]
     public List<SeeAnswerQuestion> Questions { get; set; } = new();
-    private int percentOfCorrectAnswers;
-    protected async override Task OnInitializedAsync()
-    {
-        percentOfCorrectAnswers = CorrectAnswers / NumberOfQuestions * 100;
-    }
 }

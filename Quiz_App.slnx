@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Quiz_API/Quiz_API.csproj" Id="b64d05a1-747f-4ba1-a2ae-4d2639670c02" />
   <Project Path="Quiz_App/Quiz_App.csproj" />
   <Project Path="Quiz_App_Core/Quiz_App_Core.csproj" />
 </Solution>
