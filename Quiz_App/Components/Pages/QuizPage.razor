@@ -1,13 +1,12 @@
-﻿@page "/quiz"
+﻿@page "/quiz/{Id:int}"
 @rendermode InteractiveServer
 @using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
 @using Quiz_App.Components.Elements
 @using Quiz_App.Records
-@using Quiz_App_Core.Models
 
 @if(duringQuiz)
 {
-    <QuestionElement GoToResults="ShowTheResults"></QuestionElement>
+    <QuestionElement Id="Id" GoToResults="ShowTheResults"></QuestionElement>
 }
 else
 {
@@ -36,7 +35,7 @@ else
         await _session.SetAsync("navigated-from-nav", false);
     }
     [Parameter]
-    public QuizModel quiz { get; set; } = new(); 
+    public int Id { get; set; }
     public ResultsToPassBack resultsToSend = null!;
     bool duringQuiz = true;
     public void ShowTheResults(ResultsToPassBack results)

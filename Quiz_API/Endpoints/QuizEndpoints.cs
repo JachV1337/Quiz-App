@@ -13,14 +13,18 @@ namespace Quiz_API.Endpoints
                 if (quiz is null)
                     return Results.NotFound();
                 return Results.Ok(quiz);
-            });
+            })
+            .Produces<QuizModel>()
+            .Produces(StatusCodes.Status404NotFound);
 
             quizzes.MapGet("/{id}", (int id) => {
                 var quiz = quizzesTest.FirstOrDefault(q => q.Id == id);
                 if (quiz is null)
                     return Results.NotFound();
                 return Results.Ok(quiz);
-            });
+            })
+            .Produces<QuizModel>()
+            .Produces(StatusCodes.Status404NotFound);
         }
     }
 }

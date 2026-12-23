@@ -25,6 +25,8 @@ else
 @code {
     [Parameter]
     public EventCallback<ResultsToPassBack> GoToResults { get; set; }
+    [Parameter]
+    public int Id { get; set; }
     private readonly QuizService _quizService;
     private readonly NavigationManager _navigationManager;
     private readonly ProtectedSessionStorage _session;
@@ -41,6 +43,7 @@ else
     }
     protected async override Task OnInitializedAsync()
     {
+        await _quizService.GetQuiz(Id);
         question = await _quizService.GenerateQuestion();
         numberOfQuestions = await _quizService.GiveInformationAboutHowManyQuestions();
     }

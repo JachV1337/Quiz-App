@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nowy Profil",
+    "Projects": [
+      {
+        "Path": "Quiz_API\\Quiz_API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Quiz_App\\Quiz_App.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

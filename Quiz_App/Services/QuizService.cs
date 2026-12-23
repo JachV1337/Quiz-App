@@ -8,28 +8,31 @@ namespace Quiz_App.Services
 {
     public class QuizService
     {
-        readonly QuizModel quiz = new()
+        private readonly HttpClient _httpClient;
+        private readonly string? _uri;
+        private QuizModel quiz = new();
+        public QuizService(HttpClient httpClient,IConfiguration configuration)
         {
-            Questions = new List<QuestionModel>
-            {
-                new QuestionModel()
-                {
-                    Question = "Capital of France",
-                    CorrectAnswer = "Paris",
-                    TimeForQuestionInSeconds = 30,
-                    Answers = {"Prague","Berlin","Warsaw","London"}
-                },
-                new QuestionModel()
-                {
-                    Question = "Capital of Poland",
-                    CorrectAnswer = "Warsaw",
-                    TimeForQuestionInSeconds = 30,
-                    Answers = {"Prague","Berlin","Paris","London"}
-                }
-            }
-        };
+            _httpClient = httpClient;
+            _uri = configuration["QuizzesURI"];
+        }
         List<SeeAnswerQuestion> anwseredQuestions = new();
         int currentQuestion = 0;
+        public async Task<bool> GetQuiz(int id)
+        {
+            HttpResponseMessage response = await _httpClient.GetAsync(_uri + id);
+            if (response.IsSuccessStatusCode)
+            {
+                var quizModel = await response.Content.ReadFromJsonAsync<QuizModel>();
+                if (quizModel is null)
+                    return false;
+                quiz = quizModel;
+                anwseredQuestions.Clear();
+                currentQuestion = 0;
+                return true;
+            }
+            return false;
+        }
         public async Task<List<SeeAnswerQuestion>> SendAnsweredQuestions()
         {
             return anwseredQuestions;

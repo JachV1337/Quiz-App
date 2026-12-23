@@ -8,6 +8,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddScoped<QuizService>();
 builder.Services.AddBlazorBootstrap();
+builder.Services.AddHttpClient();
 
 var app = builder.Build();
 
