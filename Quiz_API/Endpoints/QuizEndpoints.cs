@@ -14,7 +14,7 @@ namespace Quiz_API.Endpoints
                     return Results.NotFound();
                 return Results.Ok(quiz);
             })
-            .Produces<QuizModel>()
+            .Produces<List<QuizModel>>()
             .Produces(StatusCodes.Status404NotFound);
 
             quizzes.MapGet("/{id}", (int id) => {
